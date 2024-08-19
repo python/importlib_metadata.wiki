@@ -34,7 +34,7 @@ Regardless of the original source of the contribution, these two codebases shoul
 1. Ensure `git -C $(CPYTHON) diff` shows no diff.
 1. If there is a diff, track down the source of the changes and determine how to reconcile.
 
-How to sync from external project to stdlib:
+### Sync external to stdlib
 
 1. Ensure projects are in sync.
 1. In the `cpython` branch of the project, merge changes from main with `git merge main`.
@@ -53,3 +53,19 @@ How to sync from external project to stdlib:
 1. Push the `cpython` branch of the external project.
 1. Commit the changes and submit them for review following the usual CPython development process.
    1. If encountering issues with docs builds, consider running `make check suspicious html` in the `Doc/` directory of CPython.
+
+### Port stdlib to external
+
+The best way to sync from stdlib to external is to find the relevant squashed commit from CPython's main branch and cherry-pick it to the external project. Find the relevant commit (often from a relevant pull request merge message), `$(COMMIT)`.
+
+1. Check out the project to the `main` branch.
+1. Fetch the CPython repo with `git fetch https://github.com/python/cpython`. Maybe pass `--depth 1000` so as not to fetch everything. This fetches the CPython repo into the external project's repo.
+1. Cherry-pick the change with `git cherry-pick $(COMMIT)`. `git` will most likely be able to associate the changes with the relevant files (even though they're in different locations).
+   1. Resolve creation/deletion conflicts (usually by electing to delete irrelevant files).
+   1. Remove any files not relevant to this project (e.g. `git rm -rf Misc` for news fragments).
+1. (optional) Commit the merge as a checkpoint.
+1. Test the changes, make amendments or tweaks to make the code compatible, possibly as new commits.
+1. Push the changes.
+1. (optional) `git prune` to remove the CPython history.
+1. Merge the changes into the `cpython` branch.
+1. (optional) Check that projects are in sync.
