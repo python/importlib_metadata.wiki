@@ -24,3 +24,4 @@ Regardless of the original source of the contribution, these two codebases shoul
 - The external project should implement "compatibility" shims in separate modules or (preferably) packages. For example, [importlib_resources](https://github.com/python/importlib_resources/tree/79fa62f4b5cbf8f358560651a714b282aee2226c/importlib_resources) exposes `future` and `compat` packages for the external-specific behaviors. This behavior is excluded in the port to CPython.
 - Each project keeps a `cpython` branch that tracks the state of the code that keeps track of the code in the same layout as it appears in the stdlib, such that one can `cp -r` the contents in either direction and there should be no diff when projects are in sync.
 
+## Syncing
