@@ -25,3 +25,31 @@ Regardless of the original source of the contribution, these two codebases shoul
 - Each project keeps a `cpython` branch that tracks the state of the code that keeps track of the code in the same layout as it appears in the stdlib, such that one can `cp -r` the contents in either direction and there should be no diff when projects are in sync.
 
 ## Syncing
+
+### Ensure projects are in sync
+
+1. Check out the `cpython` branch of the external project (at $PROJECT).
+1. Check out cpython to the `main` branch (at $CPYTHON).
+1. `cp -r $(PROJECT) $(CPYTHON)`.
+1. Ensure `git -C $(CPYTHON) diff` shows no diff.
+1. If there is a diff, track down the source of the changes and determine how to reconcile.
+
+How to sync from external project to stdlib:
+
+1. Ensure projects are in sync.
+1. In the `cpython` branch of the project, merge changes from main with `git merge main`.
+1. Resolve conflicts. Some conflicts will be changes to deleted files that aren't needed for stdlib - just confirm the deletion. Other conflicts may be in code, so intelligently compare the changes for each branch.
+1. Ensure compatibility modules are not included. If new ones were added, delete them with `git rm -f path/to/compat`.
+1. Replace references to compatibility modules with their stdlib equivalent.
+1. Search for references to the external package by name (e.g. `importlib_resources`) and replace them.
+1. Commit the merge.
+1. Test the changes.
+   1. Remove any incidental files (`git clean -fdx`).
+   1. `cp -r * $(CPYTHON)`.
+   1. Change directory to the CPython checkout.
+   1. Build and test:
+      1. Run the tests `./python.exe -m test.test_importlib -v` (or similar).
+   1. Address test failures in the external project, either in `cpython` or `main` (or another branch) as appropriate. Amend or commit or re-merge the changes to the `cpython` branch and repeat "Test the changes."
+1. Push the `cpython` branch of the external project.
+1. Commit the changes and submit them for review following the usual CPython development process.
+   1. If encountering issues with docs builds, consider running `make check suspicious html` in the `Doc/` directory of CPython.
