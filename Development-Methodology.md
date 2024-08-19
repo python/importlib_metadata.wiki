@@ -13,10 +13,11 @@ These projects are maintained primarily in their external repositories (sometime
 - Performance benchmarks can be [measured](https://github.com/python/importlib_metadata/blob/main/exercises.py) and [tested](https://github.com/jaraco/zipp/blob/main/tests/test_complexity.py).
 - Code is tested against all supported Python versions.
 - Changes can be released quickly and get rapid feedback, shifting left the lifecycle.
+- CPython is less strict so accepts changes more readily.
 
 As a result, this preference means that the external projects are "upstream" of Python and code is synced "downstream" into Python's stdlib.
 
-These projects still accept contributions downstream in Python.
+These projects still accept contributions downstream in Python. Issues can be tracked in either the CPython or the host project's repo. Maintainers will file additional issues when necessary for contributing changes.
 
 Regardless of the original source of the contribution, these two codebases should be kept in close sync and utilize techniques to minimize the diffs between the two targets. Here are some of the ways these projects achieve that minimum variance:
 
