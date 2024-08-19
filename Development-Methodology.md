@@ -70,3 +70,9 @@ The best way to sync from stdlib to external is to find the relevant squashed co
 1. (optional) `git prune` to remove the CPython history.
 1. Merge the changes into the `cpython` branch.
 1. (optional) Check that projects are in sync.
+
+## Documentation
+
+In general, it's preferred for guidance documentation to be in CPython (only, not synced). The external projects should refer users to the CPython documentation. Some documentation (like API documentation from code and docstrings) is not viable in CPython, so will be hosted in the external project. Similarly, the changelog for the external project should be hosted by that project. Other documentation, like migration guides, might be maintained outside CPython.
+
+Because CPython cannot reflect API documentation from code, it's possible API documentation may not be provided in CPython at all (due to the duplicative, toilsome work that entails), though contributors are welcome to provide it.
