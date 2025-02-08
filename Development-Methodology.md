@@ -7,13 +7,17 @@ Several projects in the CPython stdlib follow this methodology for development:
 These projects are maintained primarily in their external repositories (sometimes referred to as "backports"). Development is preferred in the external repositories due to a host of advantages:
 
 - The test suite runs under pytest, a richer test runner, affording more sophisticated behaviors even when running unittest-based tests.
-- Maintenance follows best practices as [defined by the skeleton](/jaraco/skeleton) used by hundreds of other projects, and deriving value from common concerns such as updating support for Python versions.
+  - Easier (de-)selection of tests.
+  - Plugins provide extra, optional sophistication.
+  - Better debugging (PDB integration).
+- Maintenance follows best practices as [defined by the skeleton](/jaraco/skeleton) used by hundreds of other projects, and deriving value from common concerns such as updating support for Python versions or aligning with other evolving conventions.
 - Extra checks are performed to ensure consistent formatting, style, and safety (ruff, mypy, ...).
-- [Doctests](https://blog.jaraco.com/in-defense-of-doctests/) are checked.
+- [Doctests](https://blog.jaraco.com/in-defense-of-doctests/) are validated.
 - Performance benchmarks can be [measured](https://github.com/python/importlib_metadata/blob/main/exercises.py) and [tested](https://github.com/jaraco/zipp/blob/main/tests/test_complexity.py).
 - Code is tested against all supported Python versions.
 - Changes can be released quickly and get rapid feedback, shifting left the lifecycle.
 - CPython is less strict so accepts changes more readily.
+- Runs on pre-built Python (no need to compile Python itself from source).
 
 As a result, this preference means that the external projects are "upstream" of Python and code is synced "downstream" into Python's stdlib.
 
