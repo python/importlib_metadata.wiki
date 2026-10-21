@@ -37,7 +37,7 @@ Regardless of the original source of the contribution, these two codebases shoul
 1. Check out cpython to the `main` branch (at $CPYTHON).
 1. `cp -r $(PROJECT) $(CPYTHON)`.
 1. Ensure `git -C $(CPYTHON) diff` shows no diff.
-1. If there is a diff, track down the source of the changes and determine how to reconcile.
+1. If there is a diff, track down the source of the changes and determine how to reconcile (probably trace those changes and cherry-pick them into `main` of the external project.
 
 ### Sync external to stdlib
 
